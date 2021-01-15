@@ -23,7 +23,7 @@ v4 example
     class MyCustomRule(AbstractRule):
         def validate(self, value: str) -> str:
             # do something...
-            if != 'ok':
+            if value != 'ok':
                 # or raise ListRuleError(['error1', 'error2', 'error3'])
                 raise RuleError('invalid header')
             return value
