@@ -54,6 +54,11 @@ Headers validation works first:
 	curl --header "Content-Type: application/json" --request POST --data '{}' \
 	  http://localhost:5000/json/good?colors=green,yellow,blue&values=field1:val1,field2:val2
 	#["invalid header Authorization. value is required"]
+	
+	curl --header "Content-Type: application/json" \
+	  --header "Authorization: invalid" --request POST --data '{}' \
+	  http://localhost:5000/json/very_long?colors=green,yellow,blue&values=field1:val1,field2:val2
+	#["invalid header Authorization. invalid header"]
 
 All other parameters are checked when _all headers are correct_:
 
