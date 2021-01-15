@@ -8,6 +8,7 @@ v4 example
     from flask_request_validator.error_formatter import demo_error_formatter
     from flask_request_validator.exceptions import InvalidRequestError, InvalidHeadersError, RuleError
     
+    app = Flask(__name__)
     @app.errorhandler(InvalidRequestError)
     def data_error(e):
         # customize error messages as you wish
