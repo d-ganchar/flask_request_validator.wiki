@@ -35,7 +35,7 @@ v4 example
         Param('colors', GET, list),
         Param('values', GET, dict),
         Param('uid', PATH, str, rules=CompositeRule(MinLength(3), MaxLength(5))),
-        Param('dt', JSON, str, rules=[DatetimeRule('%Y-%m-%d %H:%M:%S')]),
+        Param('dt', JSON, str, rules=[Datetime('%Y-%m-%d %H:%M:%S')]),
         Param('status', JSON, str, rules=[Enum('active', 'inactive')]),
         Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
     )
