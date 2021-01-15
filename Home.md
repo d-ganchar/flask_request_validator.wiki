@@ -123,3 +123,5 @@ Correct request:
 * `bool` should be sent from client as: `1`, `0`, or `true` / `false` in any register
 * `list` should be sent from client as `value1,value2,value3`
 * `dict` should be sent from client as `key1:val1,key2:val2`
+
+[List of Rules](https://github.com/d-ganchar/flask_request_validator/wiki/Rules)
