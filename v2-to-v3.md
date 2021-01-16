@@ -1,7 +1,5 @@
 ## The reason for incompatibility
 
-See [commit](https://github.com/d-ganchar/flask_request_validator/commit/d4f3054b3630c2001416cdd72edf49da1606e493)
-
 	# v2
 	class AbstractRule(object):
 	    def validate(self, value):
@@ -28,7 +26,17 @@ In v3 we can use `**kwargs`:
 	    Param('streets', GET, list),
 	    Param('meta', GET, dict),
 	)
+
+    # v2
+	@app.route('/person')
+	@validate_params(*params)
+	def route_one(email, streets, meta):
+	    pass
+
+    # v3
 	@app.route('/person')
 	@validate_params(*params)
 	def route_one(**kwargs):
 	    print(kwargs)
+
+See [commit](https://github.com/d-ganchar/flask_request_validator/commit/d4f3054b3630c2001416cdd72edf49da1606e493)
