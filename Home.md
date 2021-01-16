@@ -130,7 +130,7 @@ Correct request:
 * `list` should be sent from client as `value1,value2,value3`
 * `dict` should be sent from client as `key1:val1,key2:val2`
 
-See:
+## Other details:
 * [List of Rules](https://github.com/d-ganchar/flask_request_validator/wiki/Rules)
 * [v2 -> v3 changes](https://github.com/d-ganchar/flask_request_validator/wiki/v2-to-v3)
 * [v3 -> v4 changes](https://github.com/d-ganchar/flask_request_validator/wiki/v3-to-v4)
