@@ -90,7 +90,7 @@ You can use `JsonParam` without `@validate_params`:
 
 ## The reason for incompatibility
 
-* `Rule`'s does not return a list of errors. `Rule` returns a valid value if not raised `RuleError`(or `ListRuleError`). You can find all collected errors using `InvalidRequestError`. See `demo_error_formatter`
+* `Rule`'s does not return a list of errors. `Rule` returns a valid value if not raised `RuleError`(or `ListRuleError`). You can find all collected errors using `InvalidRequestError`. See `demo_error_formatter`. Attention! We do not support `demo_error_formatter`. Demo is just a demo. Feel free to suggest a new formatter.
 * We no longer have `kwargs` in `routes`(see `ValidRequest` in the example above).
 * [error modifications](https://github.com/d-ganchar/flask_request_validator/commit/a0c7718d157d7a749e3f0d046ca636ab3be3ecc9)
 
