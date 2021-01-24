@@ -12,6 +12,7 @@ v4 example
     @app.errorhandler(InvalidRequestError)
     def data_error(e):
         # customize error messages as you wish
+        # Attention! We do not support demo_error_formatter. Demo is just a demo. Feel free to suggest a new formatter
         return jsonify(demo_error_formatter(e))
     
     
