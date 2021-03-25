@@ -86,7 +86,7 @@ You can use `JsonParam` without `@validate_params`:
 
 	json_data = {}
 	param = JsonParam(...)
-	_, errors = param.validate(json_data)  # type: List[JsonError]
+	valid_data, errors = param.validate(json_data)  # type: List[JsonError]
 
 ## The reason for incompatibility
 
