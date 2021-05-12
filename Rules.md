@@ -10,3 +10,4 @@
 * `IsEmail`(3) - checks that value is a valid email address
 * `IsDatetimeIsoFormat`(3) - checks that value is a `datetime` in ISO format and converts it to `datetime`
 * `Datetime('%Y-%m-%d')`(4) - converts a string to `datetime`
+* `Number()`(4) - numbers
