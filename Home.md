@@ -12,7 +12,7 @@ v4 example
     @app.errorhandler(InvalidRequestError)
     def data_error(e):
         # customize error messages as you wish
-        # Attention! We do not support demo_error_formatter. Demo is just a demo. Feel free to suggest a new formatter
+        # Attention! Demo is just a demo - it's not supported. Feel free to suggest a new formatter
         return jsonify(demo_error_formatter(e))
     
     
@@ -29,6 +29,12 @@ v4 example
                 # or raise ListRuleError(['error1', 'error2', 'error3'])
                 raise RuleError('invalid header')
             return value
+
+    # how to use post validation hook
+    class MyAfterParam(AbstractAfterParam):
+        def validate(self, value: ValidRequest) -> Any:
+            # do here all what you need...
+            # raise AfterParamError('error')
     
     
     @app.route('/json/<string:uid>', methods=['POST'])
@@ -40,6 +46,7 @@ v4 example
         Param('dt', JSON, str, rules=[Datetime('%Y-%m-%d %H:%M:%S')]),
         Param('status', JSON, str, rules=[Enum('active', 'inactive')]),
         Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
+        MyAfterParam(),
     )
     def json(valid: ValidRequest, uid):
         json_data = valid.get_json()
