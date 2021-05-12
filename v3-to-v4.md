@@ -88,9 +88,28 @@ You can use `JsonParam` without `@validate_params`:
 	param = JsonParam(...)
 	valid_data, errors = param.validate(json_data)  # type: List[JsonError]
 
+## Added post validation hook
+In some cases we need to do additional processing when the request is valid. You can do it easily using `AfterParam`:
+
+    class ExampleAfterParam(AbstractAfterParam):
+        def validate(self, value: ValidRequest) -> Any:
+            print(valid.get_json())
+            # do here all what you need.... raise AfterParamError('error')
+
+
+    @app.route('/after_param', methods=['POST'])
+    @validate_params(
+        `JsonParam(
+            'dates': JsonParam([Datetime('%Y-%m-%d'), ], as_list=True),
+         }),
+         ExampleAfterParam(),
+    )
+    def after_param(valid: ValidRequest):
+        return flask.jsonify([str(d.date()) for d in valid.get_json()['dates']])
+
 ## The reason for incompatibility
 
-* `Rule`'s does not return a list of errors. `Rule` returns a valid value if not raised `RuleError`(or `ListRuleError`). You can find all collected errors using `InvalidRequestError`. See `demo_error_formatter`. Attention! We do not support `demo_error_formatter`. Demo is just a demo. Feel free to suggest a new formatter.
+* `Rule`'s does not return a list of errors. `Rule` returns a valid value if not raised `RuleError`(or `ListRuleError`). You can find all collected errors using `InvalidRequestError`. See `demo_error_formatter`. Attention! `demo_error_formatter` is just a demo(not supported). Feel free to suggest a new formatter.
 * We no longer have `kwargs` in `routes`(see `ValidRequest` in the example above).
 * [error modifications](https://github.com/d-ganchar/flask_request_validator/commit/a0c7718d157d7a749e3f0d046ca636ab3be3ecc9)
 
