@@ -14,12 +14,7 @@ v4 example
         # customize error messages as you wish
         # Attention! Demo is just a demo - it's not supported. Feel free to suggest a new formatter
         return jsonify(demo_error_formatter(e))
-    
-    
-    @app.errorhandler(InvalidHeadersError)
-    def header_error(e):
-        # customize error messages as you wish
-        return jsonify(demo_error_formatter(e))
+   
     
     # how to use custom rules
     class MyCustomRule(AbstractRule):
