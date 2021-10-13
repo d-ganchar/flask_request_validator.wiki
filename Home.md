@@ -117,7 +117,7 @@ Correct request:
 	--data '{"name":"test","status":"active","dt":"2020-01-02 03:04:05"}' \
 	http://localhost:5000/json/good?colors=green,yellow,blue&values=field1:val1,field2:val2
 
-[JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): Or you can move the parameters somewhere(just an example):
+[JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): you can move the parameters somewhere(just an example):
 
     # route_params.user
     POST_USER = [
