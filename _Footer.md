@@ -3,7 +3,6 @@
 
 **LTC:** _LTPVo1jJ7H3Cmtzrege8ouHe2En5oii1Wa_
 
-**DOGE:** _DGFAEBrZZxawxkS7VNi3VKM6CGyZ9Ng6ti_
 
 
 
