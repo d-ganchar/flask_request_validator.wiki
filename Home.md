@@ -132,7 +132,7 @@ Correct request:
     def json(valid: ValidRequest, uid):
         # ...
 
-## Param description:
+## Param description
 
 	Param(
 	    name: the name of the request parameter
@@ -148,7 +148,7 @@ Correct request:
 * `list` should be sent from client as `value1,value2,value3`
 * `dict` should be sent from client as `key1:val1,key2:val2`
 
-## Other details:
+## Other details
 * [List of Rules](https://github.com/d-ganchar/flask_request_validator/wiki/Rules)
 * [nested JSON validation](https://github.com/d-ganchar/flask_request_validator/wiki/v3-to-v4#added-nested-json-validation)
 * [incompatibility v2 -> v3](https://github.com/d-ganchar/flask_request_validator/wiki/v2-to-v3#the-reason-for-incompatibility)
