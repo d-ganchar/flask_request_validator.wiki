@@ -149,7 +149,7 @@ Correct request:
 * `dict` should be sent from client as `key1:val1,key2:val2`
 
 ## Other details
-* [List of Rules](https://github.com/d-ganchar/flask_request_validator/wiki/Rules)
+* [List of Rules](https://github.com/d-ganchar/flask_request_validator/wiki/Rules#list-of-rules-with-release-versions)
 * [nested JSON validation](https://github.com/d-ganchar/flask_request_validator/wiki/v3-to-v4#added-nested-json-validation)
 * [incompatibility v2 -> v3](https://github.com/d-ganchar/flask_request_validator/wiki/v2-to-v3#the-reason-for-incompatibility)
 * [incompatibility v3 -> v4](https://github.com/d-ganchar/flask_request_validator/wiki/v3-to-v4#the-reason-for-incompatibility)
