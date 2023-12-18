@@ -1,42 +1,49 @@
 ## Added nested JSON validation
 Example route:
 
-	from flask import Flask, jsonify
+    from flask import Flask, jsonify
+    
+    from flask_request_validator import *
+    from flask_request_validator import JsonParam as P
+    from flask_request_validator.error_formatter import demo_error_formatter
+    from flask_request_validator.exceptions import InvalidRequestError
+    
+    
+    app = Flask(__name__)
+    @app.errorhandler(InvalidRequestError)
+    def data_error(e):
+        return jsonify(demo_error_formatter(e))
+    
+    
+    @app.route('/json', methods=['POST'])
+    @validate_params(P(dict(person=P(
+        dict(info=P(
+            dict(
+                # just string with dt
+                dt=[Datetime('%Y-%m-%d')],
+                contacts=P(
+                    dict(
+                        # list with strings
+                        phones=P([Enum('+375', '+49')], as_list=True),
+                        # list with dicts
+                        networks=P(
+                            dict(name=[Enum('facebook', 'telegram')]),
+                            as_list=True,
+                        ),
+                        # list with strings
+                        emails=P([IsEmail()], as_list=True),
+                    ),
+                ),
+            )
+        )))))
+    )
+    def json(valid: ValidRequest):
+        return jsonify({'json': valid.get_json()})
 
-	from flask_request_validator import *
-	from flask_request_validator.error_formatter import demo_error_formatter
-	from flask_request_validator.exceptions import InvalidRequestError
 
-	app = Flask(__name__)
-	@app.errorhandler(InvalidRequestError)
-	def data_error(e):
-	    return jsonify(demo_error_formatter(e))
+if __name__ == '__main__':
+    app.run('localhost', debug=True)
 
-
-	@app.route('/json', methods=['POST'])
-	@validate_params(
-	    JsonParam({
-	        'person': JsonParam({
-	            'info': JsonParam({
-	                # just string with dt
-	                'dt': [Datetime('%Y-%m-%d')],
-	                'contacts': JsonParam({
-	                    # list with strings
-	                    'phones': JsonParam([Enum('+375', '+49')], as_list=True),
-	                    # list with dicts
-	                    'networks': JsonParam(
-	                        {'name': [Enum('facebook', 'telegram')]},
-	                        as_list=True,
-	                    ),
-	                    # list with strings
-	                    'emails': JsonParam([IsEmail()], as_list=True),
-	                }),
-	            }),
-	        }, ),
-	    }, )
-	)
-	def json(valid: ValidRequest):
-	    return jsonify({'json': valid.get_json()})
 
 call:
 
