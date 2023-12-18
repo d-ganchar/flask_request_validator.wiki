@@ -41,10 +41,6 @@ Example route:
         return jsonify({'json': valid.get_json()})
 
 
-if __name__ == '__main__':
-    app.run('localhost', debug=True)
-
-
 call:
 
 	curl --header "Content-Type: application/json" \
