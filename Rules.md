@@ -1,5 +1,3 @@
-## List of rules with release versions
-
 | Rule | Release | Description |
 | --- | --- | --- |
 | `class MyRule(AbstractRule): ...` | &#x1F499; 1.0 | provide possibility to write a custom rule |
