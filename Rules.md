@@ -13,6 +13,5 @@
 | `IsDatetimeIsoFormat()` | &#x1F49B; 4.0 | checks that value is a `datetime` in ISO format. returns `datetime` instance |
 | `Datetime('%Y-%m-%d')` | &#x1F49B; 4.0 | converts a string to `datetime` |
 | `Number()` | &#x1F49B; 4.1 | only numbers |
-| `IntRule()` | &#x1F49B; 4.3 | only _int_. By default trying to convert _str_ to _int_, to skip: `IntRule(False)` |
-| `FloatRule()` | &#x1F49B; 4.3 | only _float_. You can use `delimiters` to convert _str_ into _float_ usage:<br/> `FloatRule({',', ';'})`; input: `'0,69'` , `'0;69'` , `0.69`; output: **0.69**   |
-| `BoolRule()` | &#x1F49B; 4.3 | only _bool_. You can use `yes` / `no` args to convert _int_ or _str_ into _bool_ usage:<br/> `BoolRule(yes={1, 'yes'}, no={0, '-'}`; input: `True` , `False` , `0` , `1` , `'-'`, `'yes'`; output: `True` or `False`   |
+| `IntRule()`, `FloatRule()`, `BoolRule()` | &#x1F49B; [4.3](https://github.com/d-ganchar/flask_request_validator/releases/tag/v4.3.0) | [#83](https://github.com/d-ganchar/flask_request_validator/issues/83) |
+| `File()`, `FileChain()` | &#x1F49B; [4.3](https://github.com/d-ganchar/flask_request_validator/releases/tag/v4.3.0) | [#85](https://github.com/d-ganchar/flask_request_validator/issues/85) |
