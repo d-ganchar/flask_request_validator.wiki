@@ -10,6 +10,6 @@
 | `IsEmail()` | &#x1F49B; 4.0 | checks that value is a valid email address |
 | `IsDatetimeIsoFormat()` | &#x1F49B; 4.0 | checks that value is a `datetime` in ISO format. returns `datetime` instance |
 | `Datetime('%Y-%m-%d')` | &#x1F49B; 4.0 | converts a string to `datetime` |
-| `Number()` | &#x1F49B; 4.1 | only numbers |
+| `Number()` | &#x1F49B; [4.1](https://github.com/d-ganchar/flask_request_validator/releases/tag/v4.1.0) | [only numbers](https://github.com/d-ganchar/flask_request_validator/commit/b01b6de82bfbbf888448410088296f698eb85db6#diff-236257b347f2d255e260081e2980f584367de9fc7999ba32c08e47e4f7edcad5R143) |
 | `IntRule()`, `FloatRule()`, `BoolRule()` | &#x1F49B; [4.3](https://github.com/d-ganchar/flask_request_validator/releases/tag/v4.3.0) | [#83](https://github.com/d-ganchar/flask_request_validator/issues/83) |
 | `File()`, `FileChain()` | &#x1F49B; [4.3](https://github.com/d-ganchar/flask_request_validator/releases/tag/v4.3.0) | [#85](https://github.com/d-ganchar/flask_request_validator/issues/85) |
