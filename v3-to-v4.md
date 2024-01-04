@@ -102,7 +102,7 @@ In some cases we need to do additional processing when the request is valid. You
 
     @app.route('/after_param', methods=['POST'])
     @validate_params(
-        `JsonParam(
+         JsonParam(
             'dates': JsonParam([Datetime('%Y-%m-%d'), ], as_list=True),
          }),
          ExampleAfterParam(),
