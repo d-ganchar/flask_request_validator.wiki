@@ -115,10 +115,10 @@ curl -H "Content-Type: application/json" \
 
 ## Additional Information
 
-* How to create a [custom validation Rule](https://github.com/d-ganchar/flask_request_validator/wiki/Custom-validation-Rule)
-* See [headers validation](https://github.com/d-ganchar/flask_request_validator/wiki/Headers-validation)
+* How to create a [custom validation Rule](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#custom-validation-rule)
+* See [headers validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#headers-validation)
 * How to use [nested JSON validation](https://github.com/d-ganchar/flask_request_validator/wiki/Notes#added-nested-json-validation)
-* See how to use [additional processing after validation](https://github.com/d-ganchar/flask_request_validator/wiki/AfterParam-hook)
+* See how to use [additional processing after validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#afterparam-hook)
 * See [notes](https://github.com/d-ganchar/flask_request_validator/wiki/Notes)
 
 [JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): you can move the parameters somewhere(just an example):
