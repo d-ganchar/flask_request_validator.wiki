@@ -149,6 +149,6 @@ curl -H "Content-Type: application/json" \
 
 * How to create a [custom validation Rule](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#custom-validation-rule)
 * See [headers validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#headers-validation)
-* How to use [nested JSON validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#jsonparam---nested-json-validation)
+* How to use [nested JSON](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#jsonparam---nested-json-validation) and [files](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#files-validation) validation
 * See how to use [additional processing after validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#afterparam-hook)
 * See [releases](https://github.com/d-ganchar/flask_request_validator/releases) and [notes](https://github.com/d-ganchar/flask_request_validator/wiki/Notes)
