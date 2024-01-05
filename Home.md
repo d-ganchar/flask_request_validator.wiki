@@ -113,6 +113,21 @@ curl -H "Content-Type: application/json" \
 }
 ```
 
+[JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): you can move the parameters somewhere(just an example):
+
+    # route_params.user
+    USER_PARAMS = [
+        Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
+        # ... other params
+    ]
+    # in routes:
+    from routes_params.user import USER_PARAMS 
+
+    @app.route('/json/<string:uid>', methods=['POST'])
+    @validate_params(*USER_PARAMS)
+    def json(valid: ValidRequest, uid):
+        # ...
+
 ## Validation Rules
 | Rule | Release | Description |
 | --- | --- | --- |
@@ -137,18 +152,3 @@ curl -H "Content-Type: application/json" \
 * How to use [nested JSON validation](https://github.com/d-ganchar/flask_request_validator/wiki/Notes#added-nested-json-validation)
 * See how to use [additional processing after validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#afterparam-hook)
 * See [releases](https://github.com/d-ganchar/flask_request_validator/releases) and [notes](https://github.com/d-ganchar/flask_request_validator/wiki/Notes)
-
-[JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): you can move the parameters somewhere(just an example):
-
-    # route_params.user
-    USER_PARAMS = [
-        Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
-        # ... other params
-    ]
-    # in routes:
-    from routes_params.user import USER_PARAMS 
-
-    @app.route('/json/<string:uid>', methods=['POST'])
-    @validate_params(*USER_PARAMS)
-    def json(valid: ValidRequest, uid):
-        # ...
