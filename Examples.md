@@ -177,3 +177,37 @@ You can use `JsonParam` without `@validate_params`:
 	param = JsonParam(...)
 	valid_data, errors = param.validate(json_data)  # type: List[JsonError]
 
+## Files validation
+```
+from flask import Flask
+
+from flask_request_validator import *
+
+app = Flask(__name__)
+
+@app.errorhandler(RequestError)
+def handler(e):
+    return str(e.files), 400
+
+@app.route('/issue/85', methods=['POST'])
+@validate_params(
+    File(
+        mime_types=['application/pdf'],
+        max_size=5 * 1000 * 1000,
+        name='document',
+    ),
+    File(
+        mime_types=['image/jpeg'],
+        max_size=5 * 1000 * 1000,
+        name='photo',
+    )
+)
+def issue_85(valid: ValidRequest):
+    return str(valid.get_flask_request().files.keys())
+```
+
+Request / Response example:
+```
+curl http://localhost:5000/issue/85 -F "document=@/FULL_PATH_TO.torrent"
+# [FileMimeTypeError('document', 'application/octet-stream', ['application/pdf']), FileMissingError('photo')]
+```
