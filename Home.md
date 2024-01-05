@@ -20,7 +20,7 @@ Param(
 * `list` should be sent from client as `value1,value2,value3`
 * `dict` should be sent from client as `key1:val1,key2:val2`
 
-### Example:
+### Example
 ```
 from flask import Flask, jsonify
 
