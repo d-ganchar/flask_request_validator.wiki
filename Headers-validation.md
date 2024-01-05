@@ -5,7 +5,7 @@ Headers validation works first. All other parameters will processed _only after 
 @validate_params(
     Param('Accept-Language', HEADER, str, rules=[Enum('en-US', 'be-BE')])
 )
-def json(valid: ValidRequest):
+def headers(valid: ValidRequest):
     return jsonify(valid.get_headers())
 ```
 
