@@ -1,6 +1,6 @@
 ## How to use
 
-:warning: All examples are using `@app.errorhandler` + `demo_error_formatter`. Demo is just a demo - _`demo_error_formatter` isn't supported_ :warning:
+:warning: Examples are using `@app.errorhandler` + `demo_error_formatter`. Demo is just a demo - _`demo_error_formatter` isn't supported_ :warning:
 
 `Param` description:
 
@@ -148,7 +148,7 @@ curl -H "Content-Type: application/json" \
 ## Additional Information
 
 * How to create a [custom validation Rule](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#custom-validation-rule)
-* See [headers validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#headers-validation)
-* How to use [nested JSON](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#jsonparam---nested-json-validation) and [files](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#files-validation) validation
-* See how to use [additional processing after validation](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#afterparam-hook)
-* See [releases](https://github.com/d-ganchar/flask_request_validator/releases) and [notes](https://github.com/d-ganchar/flask_request_validator/wiki/Notes)
+* [Headers](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#headers-validation) validation
+* [Nested JSON](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#jsonparam---nested-json-validation) and [Files](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#files-validation) validation
+* Post validation [hooks](https://github.com/d-ganchar/flask_request_validator/wiki/Examples#afterparam-hook)
+* [Releases](https://github.com/d-ganchar/flask_request_validator/releases) and [Notes](https://github.com/d-ganchar/flask_request_validator/wiki/Notes)
