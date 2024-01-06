@@ -59,12 +59,11 @@ In some cases we need additional processing only after all types and values are 
 
 ```
 class VersionAfterParam(AbstractAfterParam):
-    def validate(self, value: ValidRequest) -> Any:
+    def validate(self, value: ValidRequest):
         # do here all what you need...
         data = value.get_json()
         if 'some_flag' in data and int(data['version'][1:]) < 99:
             raise AfterParamError('some_flag is only supported starting from version 99')
-        return value
 
 @app.route('/version', methods=['POST'])
 @validate_params(
