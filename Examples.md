@@ -17,7 +17,7 @@ def headers(valid: ValidRequest):
 | `curl -H 'Accept-Language: be-BE' http://localhost:5000/headers` | :green_circle: {"Accept-Language": "be-BE"} |
 
 ## Custom validation Rule
-In some cases we need to use complex logic or third-party services for validation. You can create a custom validation rule in such cases:
+In some cases we need to use complex logic or third-party services for validation. You can create a custom validation rule:
 
 ```
 class CountryCodeRule(AbstractRule):
@@ -55,7 +55,7 @@ curl http://localhost:5000/country/unknown_country_code
 ```
 
 ## `AfterParam` hook
-In some cases we need additional processing only after all types and values are correct. You can create a custom `AfterParam` in such cases:
+In some cases we need additional processing only after all types and values are correct. You can create a custom `AfterParam`:
 
 ```
 class VersionAfterParam(AbstractAfterParam):
