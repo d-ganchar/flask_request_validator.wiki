@@ -33,6 +33,7 @@ app = Flask(__name__)
 def data_error(e):
     # customize error messages as you wish
     # Attention! Demo is just a demo - demo_error_formatter isn't supported
+    # see: https://github.com/d-ganchar/flask_request_validator/blob/4.3.1/flask_request_validator/exceptions.py#L221
     return jsonify(demo_error_formatter(e))
 
 @app.route('/json/<string:uid>', methods=['POST'])
