@@ -12,8 +12,8 @@ def headers(valid: ValidRequest):
 
 | Input | Output |
 | --- | --- |
-| `curl http://localhost:5000/headers` | :red_circle: ["invalid header Accept-Language. value is required"] |
-| `curl -H 'Accept-Language: test' http://localhost:5000/headers` | :red_circle: ["invalid header Accept-Language. not allowed, allowed values: en-US\|be-BE"] |
+| `curl http://localhost:5000/headers` | :red_circle: invalid header Accept-Language. value is required |
+| `curl -H 'Accept-Language: test' http://localhost:5000/headers` | :red_circle: invalid header Accept-Language. not allowed, allowed values: en-US|be-BE |
 | `curl -H 'Accept-Language: be-BE' http://localhost:5000/headers` | :green_circle: {"Accept-Language": "be-BE"} |
 
 ## Custom validation Rule
@@ -44,14 +44,7 @@ Request / Response examples:
 ```
 curl http://localhost:5000/country/by  # {"country_code": "by"}
 curl http://localhost:5000/country/unknown_country_code
-# [
-#  {
-#    "errors": {
-#      "country_code": "invalid country code: unknown_country_code"
-#    },
-#    "message": "invalid PATH parameters"
-#  }
-# ]
+# {'path': {'country_code': RulesError(RuleError('invalid country code: unknown_country_code'))}}
 ```
 
 ## `AfterParam` hook
@@ -79,7 +72,7 @@ Request / Response examples:
 
 ```
 curl -H 'Content-Type: application/json' -d '{"version": "v1", "some_flag": "test"}' http://localhost:5000/version
-# ["some_flag is only supported starting from version 99"]
+# some_flag is only supported starting from version 99
 
 curl -H 'Content-Type: application/json' -d '{"version": "v99", "some_flag": "test"}' http://localhost:5000/version 
 # {"version": "test"}
@@ -135,40 +128,7 @@ call:
 
 result:
 
-	[
-	  {
-	    "errors": [
-	      {
-	        "list_items": {
-	          "1": "not allowed, allowed values: +375|+49",
-	          "3": "not allowed, allowed values: +375|+49"
-	        },
-	        "path": "root|person|info|contacts|phones"
-	      },
-	      {
-	        "list_items": {
-	          "0": {
-	            "name": "not allowed, allowed values: facebook|telegram"
-	          }
-	        },
-	        "path": "root|person|info|contacts|networks"
-	      },
-	      {
-	        "list_items": {
-	          "1": "invalid email address"
-	        },
-	        "path": "root|person|info|contacts|emails"
-	      },
-	      {
-	        "keys": {
-	          "dt": "expected a datetime in %Y-%m-%d format"
-	        },
-	        "path": "root|person|info"
-	      }
-	    ],
-	    "message": "invalid JSON parameters"
-	  }
-	]
+	{'json': [JsonError(['root', 'person', 'info', 'contacts', 'phones'], {1: RulesError(ValueEnumError(('+375', '+49'))), 3: RulesError(ValueEnumError(('+375', '+49')))}, True), JsonError(['root', 'person', 'info', 'contacts', 'networks'], {0: {'name': RulesError(ValueEnumError(('facebook', 'telegram')))}}, True), JsonError(['root', 'person', 'info', 'contacts', 'emails'], {1: RulesError(ValueEmailError())}, True), JsonError(['root', 'person', 'info'], {'dt': RulesError(ValueDatetimeError('%Y-%m-%d'))}, False)]}
 
 You can use `JsonParam` without `@validate_params`:
 
@@ -208,5 +168,5 @@ def issue_85(valid: ValidRequest):
 Request / Response example:
 ```
 curl http://localhost:5000/issue/85 -F "document=@/FULL_PATH_TO.torrent"
-# [FileMimeTypeError('document', 'application/octet-stream', ['application/pdf']), FileMissingError('photo')]
+# {'files': [FileMimeTypeError('document', 'application/octet-stream', ['application/pdf']), FileMissingError('photo')]}
 ```
