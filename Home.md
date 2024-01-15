@@ -1,6 +1,6 @@
 ## How to use
 
-:warning: Examples are using `@app.errorhandler` + `demo_error_formatter`. Demo is just a demo - _`demo_error_formatter` isn't supported_ :warning:
+:warning: Examples are using [demo_error_handler](https://github.com/d-ganchar/flask_request_validator/wiki#example) :warning:
 
 `Param` description:
 
@@ -23,18 +23,19 @@ Param(
 ### Example
 ```
 from flask import Flask, jsonify
-
 from flask_request_validator import *
-from flask_request_validator.error_formatter import demo_error_formatter
-from flask_request_validator.exceptions import InvalidRequestError
+from flask_request_validator.exceptions import *
 
 app = Flask(__name__)
-@app.errorhandler(InvalidRequestError)
-def data_error(e):
+@app.errorhandler(RequestError)
+def demo_error_handler(e):
     # customize error messages as you wish
-    # Attention! Demo is just a demo - demo_error_formatter isn't supported
     # see: https://github.com/d-ganchar/flask_request_validator/blob/4.3.1/flask_request_validator/exceptions.py#L221
-    return jsonify(demo_error_formatter(e))
+    if isinstance(e, InvalidRequestError):
+        return str(e.to_dict()), 400
+    if isinstance(e, AfterParamError):
+        return str(e), 400
+    raise e
 
 @app.route('/json/<string:uid>', methods=['POST'])
 @validate_params(
@@ -64,22 +65,7 @@ curl -H "Content-Type: application/json" \
      'http://localhost:5000/json/very_long?colors=green,yellow,blue&values=field1:val1,field2:val2'
 
 # errors
-[
-  {
-    "errors": {
-      "dt": "value is required",
-      "name": "value is required",
-      "status": "value is required"
-    },
-    "message": "invalid JSON parameters"
-  },
-  {
-    "errors": {
-      "uid": "invalid length, max length = 5"
-    },
-    "message": "invalid PATH parameters"
-  }
-]
+{'path': {'uid': RulesError(ValueMaxLengthError(5))}, 'json': {'dt': RequiredValueError(), 'status': RequiredValueError(), 'name': RequiredValueError()}}
 ```
 
 :green_circle: Correct request:
