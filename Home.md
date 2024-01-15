@@ -33,9 +33,7 @@ def demo_error_handler(e):
     # see: https://github.com/d-ganchar/flask_request_validator/blob/4.3.1/flask_request_validator/exceptions.py#L221
     if isinstance(e, InvalidRequestError):
         return str(e.to_dict()), 400
-    if isinstance(e, AfterParamError):
-        return str(e), 400
-    raise e
+    return str(e), 400
 
 @app.route('/json/<string:uid>', methods=['POST'])
 @validate_params(
