@@ -1,7 +1,7 @@
 ## Headers validation
 Headers validation works first. All other parameters will processed _only after successful validation of headers_. Example:
 
-```
+```python
 @app.route('/headers')
 @validate_params(
     Param('Accept-Language', HEADER, str, rules=[Enum('en-US', 'be-BE')])
@@ -19,7 +19,7 @@ def headers(valid: ValidRequest):
 ## Custom validation Rule
 In some cases we need to use complex logic or third-party services for validation. You can create a custom validation rule:
 
-```
+```python
 class CountryCodeRule(AbstractRule):
     def validate(self, value: str) -> str:
         # do here all what you need...
@@ -41,7 +41,7 @@ def country(valid: ValidRequest, country_code):
 
 Request / Response examples:
 
-```
+```bash
 curl http://localhost:5000/country/by  # {"country_code": "by"}
 curl http://localhost:5000/country/unknown_country_code
 # {'path': {'country_code': RulesError(RuleError('invalid country code: unknown_country_code'))}}
@@ -50,7 +50,7 @@ curl http://localhost:5000/country/unknown_country_code
 ## `AfterParam` hook
 In some cases we need additional processing only after all types and values are correct. You can create a custom `AfterParam`:
 
-```
+```python
 class VersionAfterParam(AbstractAfterParam):
     def validate(self, value: ValidRequest):
         # do here all what you need...
@@ -70,74 +70,78 @@ def version(valid: ValidRequest):
 
 Request / Response examples:
 
-```
+```bash
 curl -H 'Content-Type: application/json' -d '{"version": "v1", "some_flag": "test"}' http://localhost:5000/version
 # some_flag is only supported starting from version 99
 
 curl -H 'Content-Type: application/json' -d '{"version": "v99", "some_flag": "test"}' http://localhost:5000/version 
 # {"version": "test"}
 ```
+
 ## `JsonParam` - Nested JSON validation
 
-    from flask import Flask, jsonify
+```python
+from flask import Flask, jsonify
     
-    from flask_request_validator import *
-    from flask_request_validator import JsonParam as P
-    from flask_request_validator.error_formatter import demo_error_formatter
-    from flask_request_validator.exceptions import InvalidRequestError
-    
-    
-    app = Flask(__name__)
-    @app.errorhandler(InvalidRequestError)
-    def data_error(e):
-        return jsonify(demo_error_formatter(e))
+from flask_request_validator import *
+from flask_request_validator import JsonParam as P
+from flask_request_validator.error_formatter import demo_error_formatter
+from flask_request_validator.exceptions import InvalidRequestError
     
     
-    @app.route('/json', methods=['POST'])
-    @validate_params(P(dict(person=P(
-        dict(info=P(
-            dict(
-                # just string with dt
-                dt=[Datetime('%Y-%m-%d')],
-                contacts=P(
-                    dict(
-                        # list with strings
-                        phones=P([Enum('+375', '+49')], as_list=True),
-                        # list with dicts
-                        networks=P(
-                            dict(name=[Enum('facebook', 'telegram')]),
-                            as_list=True,
-                        ),
-                        # list with strings
-                        emails=P([IsEmail()], as_list=True),
-                    ),
+app = Flask(__name__)
+@app.errorhandler(InvalidRequestError)
+def data_error(e):
+    return jsonify(demo_error_formatter(e))
+    
+    
+@app.route('/json', methods=['POST'])
+@validate_params(P(dict(person=P(
+   dict(info=P(
+        dict(
+            # just string with dt
+            dt=[Datetime('%Y-%m-%d')],
+            contacts=P(
+                dict(
+                    # list with strings
+                    phones=P([Enum('+375', '+49')], as_list=True),
+                    # list with dicts
+                    networks=P(
+                        dict(name=[Enum('facebook', 'telegram')]), as_list=True,
+                     ),
+                     # list with strings
+                     emails=P([IsEmail()], as_list=True),
                 ),
-            )
-        )))))
+            ),
+        )
+    )))))
     )
-    def json(valid: ValidRequest):
-        return jsonify({'json': valid.get_json()})
-
+def json(valid: ValidRequest):
+    return jsonify({'json': valid.get_json()})
+```
 
 call:
-
-	curl --header "Content-Type: application/json" \
-	  --request POST \
-	  --data '{"person":{"info":{"dt":"invalid dt","contacts":{"phones":["+375","bad", "+49", "bad2"],"networks":[{"name":"insta"}],"emails":["valid@gmail.com","bad"]}}}}' \
-	  http://localhost:5000/json
+```bash
+curl --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"person":{"info":{"dt":"invalid dt","contacts":{"phones":["+375","bad", "+49", "bad2"],"networks":[{"name":"insta"}],"emails":["valid@gmail.com","bad"]}}}}' \
+  http://localhost:5000/json
 
 result:
 
-	{'json': [JsonError(['root', 'person', 'info', 'contacts', 'phones'], {1: RulesError(ValueEnumError(('+375', '+49'))), 3: RulesError(ValueEnumError(('+375', '+49')))}, True), JsonError(['root', 'person', 'info', 'contacts', 'networks'], {0: {'name': RulesError(ValueEnumError(('facebook', 'telegram')))}}, True), JsonError(['root', 'person', 'info', 'contacts', 'emails'], {1: RulesError(ValueEmailError())}, True), JsonError(['root', 'person', 'info'], {'dt': RulesError(ValueDatetimeError('%Y-%m-%d'))}, False)]}
+{'json': [JsonError(['root', 'person', 'info', 'contacts', 'phones'], {1: RulesError(ValueEnumError(('+375', '+49'))), 3: RulesError(ValueEnumError(('+375', '+49')))}, True), JsonError(['root', 'person', 'info', 'contacts', 'networks'], {0: {'name': RulesError(ValueEnumError(('facebook', 'telegram')))}}, True), JsonError(['root', 'person', 'info', 'contacts', 'emails'], {1: RulesError(ValueEmailError())}, True), JsonError(['root', 'person', 'info'], {'dt': RulesError(ValueDatetimeError('%Y-%m-%d'))}, False)]}
+```
 
 You can use `JsonParam` without `@validate_params`:
 
-	json_data = {}
-	param = JsonParam(...)
-	valid_data, errors = param.validate(json_data)  # type: List[JsonError]
+```python
+json_data = {}
+param = JsonParam(...)
+valid_data, errors = param.validate(json_data)  # type: List[JsonError]
+```
 
 ## Files validation
-```
+```python
 from flask import Flask
 
 from flask_request_validator import *
@@ -166,7 +170,7 @@ def issue_85(valid: ValidRequest):
 ```
 
 Request / Response example:
-```
+```bash
 curl http://localhost:5000/issue/85 -F "document=@/FULL_PATH_TO.torrent"
 # {'files': [FileMimeTypeError('document', 'application/octet-stream', ['application/pdf']), FileMissingError('photo')]}
 ```
