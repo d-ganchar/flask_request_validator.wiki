@@ -1,7 +1,5 @@
 ## How to use
 
-:warning: Examples are using [demo_error_handler](https://github.com/d-ganchar/flask_request_validator/wiki#example) :warning:
-
 `Param` description:
 
 ```python
@@ -19,6 +17,8 @@ Param(
 * `bool` should be sent from client as: `1`, `0`, or `true` / `false` in any register
 * `list` should be sent from client as `value1,value2,value3`
 * `dict` should be sent from client as `key1:val1,key2:val2`
+
+:warning: Examples are using [demo_error_handler](https://github.com/d-ganchar/flask_request_validator/wiki#example) :warning:
 
 ### Example
 ```python
