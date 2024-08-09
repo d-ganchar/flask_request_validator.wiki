@@ -1,5 +1,5 @@
 ## v2 to v3 changes
-```
+```python
 # v2
 class AbstractRule(object):
     def validate(self, value):
@@ -20,7 +20,7 @@ class AbstractRule(object):
         raise NotImplementedError()
 ```
 In v3 we can use `**kwargs`:
-```
+```python
 email_rules = CompositeRule(IsEmail(), MinLength(10), MaxLength(20))
 params = [
     Param('email', GET, str, rules=email_rules),
