@@ -4,7 +4,7 @@
 
 `Param` description:
 
-```
+```python
 Param(
    name: the name of the request parameter
    param_type: where stored param(GET, FORM, JSON, PATH, HEADER)
@@ -21,7 +21,7 @@ Param(
 * `dict` should be sent from client as `key1:val1,key2:val2`
 
 ### Example
-```
+```python
 from flask import Flask, jsonify
 from flask_request_validator import *
 from flask_request_validator.exceptions import *
@@ -56,7 +56,7 @@ def json(valid: ValidRequest, uid):
 ```
 
 :red_circle: Incorrect request:
-```
+```python
 # incorrect request
 curl -H "Content-Type: application/json" \                                                                                                                                                                         
      --request POST --data '{}' \
@@ -67,7 +67,7 @@ curl -H "Content-Type: application/json" \
 ```
 
 :green_circle: Correct request:
-```
+```bash
 curl -H "Content-Type: application/json" \
      --request POST \
      -d '{"name":"test","status":"active","dt":"2020-01-02 03:04:05"}' \
@@ -100,18 +100,20 @@ curl -H "Content-Type: application/json" \
 
 [JFYI](https://github.com/d-ganchar/flask_request_validator/issues/75#issuecomment-846411646): you can move the parameters somewhere(just an example):
 
-    # route_params.user
-    USER_PARAMS = [
-        Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
-        # ... other params
-    ]
-    # in routes:
-    from routes_params.user import USER_PARAMS 
+```python
+# route_params.user
+USER_PARAMS = [
+   Param('name', JSON, str, rules=[Pattern(r'^[a-z]{4,20}$')]),
+   # ... other params
+]
+# in routes:
+from routes_params.user import USER_PARAMS 
 
-    @app.route('/json/<string:uid>', methods=['POST'])
-    @validate_params(*USER_PARAMS)
-    def json(valid: ValidRequest, uid):
-        # ...
+@app.route('/json/<string:uid>', methods=['POST'])
+@validate_params(*USER_PARAMS)
+def json(valid: ValidRequest, uid):
+    # ...
+```
 
 ## Validation Rules
 | Rule | Release | Description |
