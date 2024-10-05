@@ -75,7 +75,7 @@ curl -H 'Content-Type: application/json' -d '{"version": "v1", "some_flag": "tes
 # some_flag is only supported starting from version 99
 
 curl -H 'Content-Type: application/json' -d '{"version": "v99", "some_flag": "test"}' http://localhost:5000/version 
-# {"version": "test"}
+# {"some_flag": "test"}
 ```
 
 ## `JsonParam` - Nested JSON validation
