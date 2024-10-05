@@ -65,7 +65,7 @@ class VersionAfterParam(AbstractAfterParam):
     VersionAfterParam(),
 )
 def version(valid: ValidRequest):
-    return jsonify(version=valid.get_json().get('some_flag'))
+    return jsonify(some_flag=valid.get_json().get('some_flag'))
 ```
 
 Request / Response examples:
