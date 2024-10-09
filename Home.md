@@ -8,17 +8,15 @@ Param(
    param_type: where stored param(GET, FORM, JSON, PATH, HEADER)
    value_type: str, bool, int, float, dict, list - which type we want to have
    required: a bool that indicates whether a value is required, True by default
-   default: the default value, None by default. You can use lambda for this arg - default=lambda: ['test']
-   rule: the list of rules (see Rule class)
+   default: the default value, None by default. You can use lambda - default=lambda: ['test']
+   rules: list of validation rules: # https://github.com/d-ganchar/flask_request_validator/wiki#validation-rules
 )
 ```
 
-**Note!**(you can see the example below)
-* `bool` should be sent from client as: `1`, `0`, or `true` / `false` in any register
-* `list` should be sent from client as `value1,value2,value3`
-* `dict` should be sent from client as `key1:val1,key2:val2`
-
-:warning: Examples are using [demo_error_handler](https://github.com/d-ganchar/flask_request_validator/wiki#example) :warning:
+:warning: You can convert specific _**strings**_ to types (see the [example below](https://github.com/d-ganchar/flask_request_validator/wiki/Home/_edit#example)) :warning:
+* `1`, `0`, or `true` / `false` in _any register_ converts to `bool`
+* `value1,value2,value3` converts to `list`
+* `key1:val1,key2:val2` converts to `dict`
 
 ### Example
 ```python
