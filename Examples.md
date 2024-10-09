@@ -13,7 +13,7 @@ def headers(valid: ValidRequest):
 | Input | Output |
 | --- | --- |
 | `curl http://localhost:5000/headers` | :red_circle: invalid header Accept-Language. value is required |
-| `curl -H 'Accept-Language: test' http://localhost:5000/headers` | :red_circle: invalid header Accept-Language. not allowed, allowed values: en-US|be-BE |
+| `curl -H 'Accept-Language: test' http://localhost:5000/headers` | :red_circle: invalid header Accept-Language. not allowed, allowed values: en-US\|be-BE |
 | `curl -H 'Accept-Language: be-BE' http://localhost:5000/headers` | :green_circle: {"Accept-Language": "be-BE"} |
 
 ## Custom validation Rule
@@ -92,6 +92,8 @@ from flask_request_validator.exceptions import InvalidRequestError
 app = Flask(__name__)
 @app.errorhandler(InvalidRequestError)
 def data_error(e):
+    #  ⚠️ demo_error_formatter is not supported and has never been supported ⚠️
+    # https://github.com/d-ganchar/flask_request_validator/commit/30f7d29ec5856d41a864da7863fd45671b8ecadb#diff-83fc7c7f3729e6e629543ae560c37f852f7ad2d05b37feef306f5f11a8d797c4R8
     return jsonify(demo_error_formatter(e))
     
     
