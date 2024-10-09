@@ -13,7 +13,7 @@ Param(
 )
 ```
 
-:warning: You can convert specific _**strings**_ to types (see the [example below](https://github.com/d-ganchar/flask_request_validator/wiki/Home/_edit#example)) :warning:
+:warning: You can convert specific _**strings**_ to types (see the [example below](https://github.com/d-ganchar/flask_request_validator/wiki#example)) :warning:
 * `1`, `0`, or `true` / `false` in _any register_ converts to `bool`
 * `value1,value2,value3` converts to `list`
 * `key1:val1,key2:val2` converts to `dict`
