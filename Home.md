@@ -1,24 +1,5 @@
 ## How to use
 
-`Param` description:
-
-```python
-Param(
-   name: the name of the request parameter
-   param_type: where stored param(GET, FORM, JSON, PATH, HEADER)
-   value_type: str, bool, int, float, dict, list - which type we want to have
-   required: a bool that indicates whether a value is required, True by default
-   default: the default value, None by default. You can use lambda - default=lambda: ['test']
-   rules: list of validation rules: # https://github.com/d-ganchar/flask_request_validator/wiki#validation-rules
-)
-```
-
-:warning: You can convert specific _**strings**_ to types (see the [example below](https://github.com/d-ganchar/flask_request_validator/wiki#example)) :warning:
-* `1`, `0`, or `true` / `false` in _any register_ converts to `bool`
-* `value1,value2,value3` converts to `list`
-* `key1:val1,key2:val2` converts to `dict`
-
-### Example
 ```python
 from flask import Flask, jsonify
 from flask_request_validator import *
@@ -52,6 +33,25 @@ def json(valid: ValidRequest, uid):
         'flask_url': valid.get_flask_request().url,
     })
 ```
+
+`Param` description:
+
+```python
+Param(
+   name: the name of the request parameter
+   param_type: where stored param(GET, FORM, JSON, PATH, HEADER)
+   value_type: str, bool, int, float, dict, list - which type we want to have
+   required: a bool that indicates whether a value is required, True by default
+   default: the default value, None by default. You can use lambda - default=lambda: ['test']
+   rules: list of validation rules: # https://github.com/d-ganchar/flask_request_validator/wiki#validation-rules
+)
+```
+
+💡 You can convert specific _**strings**_ to types (see `CURL` requests below)
+* `1`, `0`, or `true` / `false` in _any register_ converts to `bool`
+* `value1,value2,value3` converts to `list`
+* `key1:val1,key2:val2` converts to `dict`
+
 
 :red_circle: Incorrect request:
 ```python
